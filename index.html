@@ -255,6 +255,33 @@
     </div>
   </div>
 
+  <!-- Missatge anunciant canvis -->
+   <div id="announcementOverlay" class="rules-overlay hidden">
+    <div class="rules-message">
+      <h2>📢 Avís important sobre el calendari!</h2>
+
+      <p class="rules-intro">
+        Canvi d'horari per als dies 10, 20 i 30
+      </p>
+
+      <p>
+        Hem actualitzat una norma del joc: les caselles dels dies
+        <strong>10, 20 i 30</strong> no s'obriràn a les <strong>00:00 h</strong>,
+        sinó a les <strong>10:30 h</strong> del matí.
+      </p>
+
+      <p>
+        La resta de dies es mantenen a les <strong>00:00 h</strong> com sempre. Deixem 
+        aquest avís fix a l'apartat d'Instruccions per si ho necessites recordar més 
+        endavant. Molta sort i a jugar! 🎄
+      </p>
+
+      <button onclick="closeAnnouncement()">
+        Entesos! 🎄
+      </button>
+    </div>
+  </div>
+
   <!-- Canvas per a l'efecte de neu -->
   <canvas id="snow-canvas"></canvas>
 
@@ -743,6 +770,8 @@
       if (hasSeenRules) {
         document.getElementById("rulesOverlay").style.display = "none";
       }
+
+      checkAnnouncement();
     });
 
     // Close the rules and remember the visit
@@ -767,7 +796,7 @@
       const now = new Date();
       const year = now.getFullYear();
     
-      // Retorna l'objecte Data que correspon al desembre (mes 11) del dia passat per paràmetre, a les 00:00:00h
+      // Retorna l'objecte Data que correspon del dia passat per paràmetre, a les 00:00:00h
       return new Date(year, month_advent, dayNum, 0, 0, 0);
     }
 
@@ -776,7 +805,10 @@
       // 3. Crearem la data objectiu: Desembre (mes 11) del dia corresponent a les 00:00:00 h
       // (Recorda que a JavaScript els mesos van de 0 a 11, per tant 11 = Desembre)
       const unlockDate = getUnlockDateForDay(dayNum);
- 
+      // Si el dia és 10, 20 o 10, desbloqueja a les 10:30 del matí, en lloc de les 00:00
+      if (dayNum === 10 || dayNum === 20 || dayNum === 30) {
+        unlockDate.setHours(10, 30, 0, 0); // 10:30:00.000
+      }
       // 4. Retorna true només si el moment actual a Espanya és igual o superior a les 00:00 d'aquell dia
       return now >= unlockDate;
     }
@@ -885,7 +917,7 @@
         let iconHtml = "";
         let contentHtml = `<span class="text-3xl font-extrabold">${dayObj.day}</span>`;
 
-        if (esAvui) {
+        if (esAvui && isUnlocked) {
           // ==========================================
           // CAS 1: DIA ACTUAL (Avui - Cridaner i llest per jugar)
           // ==========================================
@@ -1435,7 +1467,9 @@
               <p class="text-gray-700 leading-relaxed mb-4">
                 Cada dia, a les <strong>00:00 h de la nit</strong>, s'obrirà
                 una nova casella del calendari d'Advent i descobriràs
-                el professional amagat del dia.
+                el professional amagat del dia. Però alerta, els dies <strong>10, 20 i 30</strong>
+                les caselles s'obriràn a les <strong>10:30 h</strong> del matí, així 
+                que no et despistis!
               </p>
 
               <p class="text-gray-700 leading-relaxed mb-4">
@@ -1900,6 +1934,34 @@
       `;
 
       container.innerHTML = html;
+    }
+
+    // Mostra l'anunci durant tot el dia 9 de desembre de l'any actual
+    function shouldShowAnnouncement() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const startOfDay = new Date(year, month_advent, 8, 0, 0, 0, 0);     // 9 de desembre 00:00:00
+      const endOfDay   = new Date(year, month_advent, 8, 23, 59, 59, 999); // 9 de desembre 23:59:59
+
+      return now >= startOfDay && now <= endOfDay;
+    }
+
+    function checkAnnouncement() {
+      const overlay = document.getElementById("announcementOverlay");
+      if (!overlay) return;
+
+      if (shouldShowAnnouncement()) {
+        overlay.classList.remove("hidden");
+      } else {
+        overlay.classList.add("hidden");
+      }
+    }
+
+    function closeAnnouncement() {
+      const overlay = document.getElementById("announcementOverlay");
+      if (overlay) {
+        overlay.classList.add("hidden");
+      }
     }
 
     function getPlayerAvatar(playerName) {
