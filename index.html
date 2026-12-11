@@ -163,125 +163,6 @@
   </style>
 </head>
 <body class="bg-festive-snow font-sans text-gray-800 min-h-screen flex flex-col relative pb-12 overflow-x-hidden">
-
-  <div id="rulesOverlay" class="rules-overlay">
-    <div class="rules-message">
-
-      <h2>🎄 Benvinguts al calendari d'Advent de l'EAP Baix Berguedà 2026!</h2>
-
-      <p class="rules-intro">
-        31 dies, 34 professionals i molts punts en joc!
-      </p>
-
-      <p>
-        A continuació t'expliquem breument com funcionarà el joc:
-      </p>
-
-      <p>
-        Cada dia, a les <strong>00:00 h de la nit</strong>, s'obrirà
-        una nova casella del calendari d'Advent i descobriràs
-        el professional amagat del dia.
-      </p>
-
-      <p>
-        La teva missió serà endevinar qui s'amaga darrere de cada
-        professional! Tindràs temps fins a les
-        <strong>23:59 h del mateix dia</strong> per encertar
-        la resposta. 
-      </p>
-
-      <p>
-        Per respondre, fes clic a la casella del dia corresponent i omple el formulari amb el nom del professional.
-        No t'oblidis d'escriure <strong>el teu pseudònim</strong>, ja que serà el que apareixerà al rànquing.
-      </p>
-
-      <p>
-        Com més aviat l'encertis, més punts guanyaràs! Aconsegueix arribar al podi i fes-te amb els premis especials 
-        que tenim preparats. 
-      </p>
-
-      <h3>🏆 Com es reparteixen els punts?</h3>
-
-      <ul class="points-list">
-        <li>🥇 Primer intent correcte: <strong>100 punts</strong></li>
-        <li>🥈 Segon intent correcte: <strong>90 punts</strong></li>
-        <li>🥉 Tercer intent correcte: <strong>75 punts</strong></li>
-        <li>🎯 Quart intent o posteriors: <strong>60 punts</strong></li>
-      </ul>
-
-      <p>
-        <strong>Els intents són il·limitats</strong>, però recorda que només es
-        comptabilitzarà la primera resposta correcta de cada dia!
-      </p>
-
-      <h3>📱 Què trobaràs a la web?</h3>
-
-      <div class="rules-section">
-        <h4>📅 Calendari d'Advent</h4>
-        <p>
-          Aquí podràs descobrir el professional amagat de cada dia
-          i enviar les teves respostes.
-        </p>
-      </div>
-
-      <div class="rules-section">
-        <h4>🏆 Rànquing en directe</h4>
-        <p>
-          Podràs consultar la teva puntuació, comparar-la amb
-          la de la resta de participants i <strong>comprovar si les
-          respostes que has enviat són correctes.</strong>
-        </p>
-      </div>
-
-      <div class="rules-section">
-        <h4>🎁 Premis especials</h4>
-        <p>
-          Aquí podràs descobrir els premis especials i consultar
-          qui són els guanyadors!
-        </p>
-      </div>
-
-      <div class="rules-section">
-        <h4>📖 Instruccions</h4>
-        <p>
-          Aquí podràs consultar les instruccions del joc i les normes de participació.
-        </p>
-      </div>
-
-      <button onclick="closeRules()">
-        Som-hi, a jugar! 🎄
-      </button>
-
-    </div>
-  </div>
-
-  <!-- Missatge anunciant canvis -->
-   <div id="announcementOverlay" class="rules-overlay hidden">
-    <div class="rules-message">
-      <h2>📢 Avís important sobre el calendari!</h2>
-
-      <p class="rules-intro">
-        Canvi d'horari per als dies 10, 20 i 30
-      </p>
-
-      <p>
-        Hem actualitzat una norma del joc: les caselles dels dies
-        <strong>10, 20 i 30</strong> no s'obriràn a les <strong>00:00 h</strong>,
-        sinó a les <strong>10:30 h</strong> del matí.
-      </p>
-
-      <p>
-        La resta de dies es mantenen a les <strong>00:00 h</strong> com sempre. Deixem 
-        aquest avís fix a l'apartat d'Instruccions per si ho necessites recordar més 
-        endavant. Molta sort i a jugar! 🎄
-      </p>
-
-      <button onclick="closeAnnouncement()">
-        Entesos! 🎄
-      </button>
-    </div>
-  </div>
-
   <!-- Canvas per a l'efecte de neu -->
   <canvas id="snow-canvas"></canvas>
 
@@ -402,15 +283,15 @@
                   <p class="font-bold text-emerald-400 mb-2 text-sm">Com funciona la puntuació?</p>
                   
                   <div class="space-y-2 text-gray-300">
-                    <p>⏰ <strong>Horari:</strong> Vàlid només entre les <strong>00:00h i les 23:59h</strong> del mateix dia.</p>
+                    <p>⏰ <strong>Horari:</strong> Vàlid només entre les <strong>7:00h i les 23:59h</strong> del mateix dia.</p>
                     
                     <div>
                       <p class="font-semibold text-white mb-0.5">🎯 Punts base per intents:</p>
                       <ul class="list-disc list-inside pl-1 space-y-0.5 text-gray-300">
                         <li>1r intent: <strong>100 punts</strong></li>
-                        <li>2n intent: <strong>90 punts</strong></li>
-                        <li>3r intent: <strong>75 punts</strong></li>
-                        <li>4t intent o més: <strong>60 punts</strong></li>
+                        <li>2n intent: <strong>80 punts</strong></li>
+                        <li>3r intent: <strong>60 punts</strong></li>
+                        <li>4t intent o més: <strong>40 punts</strong></li>
                       </ul>
                     </div>
                     
@@ -536,250 +417,118 @@
     // Configuració de les 24 Finestres de l'Advent
     const adventDays = [
       {
-        day: 1,
-        title: "Dia 1: Qui s'amaga aquí?",
-        image: "imatges/dia_1.jpeg", // Nom de la foto a la carpeta images
-        solution: "Yoli",         // Nom real de la persona
-        hint: "Pista del dia 1: Una princesa aleshores i una princesa encara avui."
-      },
-      {
-        day: 2,
-        title: "Dia 2: Qui és aquest/a petit/a?",
-        image: "imatges/dia_2.jpeg",
-        solution: "Glòria Fitó",
-        hint: "Pista del dia 2: Consultem l'agenda a veure on li toca avui."
-      },
-      {
-        day: 3,
-        title: "Dia 3: Qui és aquest/a nen/nena?",
-        image: "imatges/dia_3.jpeg",
-        solution: "Isabella",
-        hint: "Pista del dia 3: El CrossFit és una de les seves passions."
-      },
-      {
-        day: 4,
-        title: "Dia 4: Qui és aquest/a petit/a?",
-        image: "imatges/dia_4.jpeg",
-        solution: "Jesús",
-        hint: "Pista del dia 4: Amb els dijous no s'hi juga."
-      },
-      {
-        day: 5,
-        title: "Dia 5: Qui s'amaga aquí?",
-        image: "imatges/dia_5.jpeg",
-        solution: "Anna Serra",
-        hint: "Pista del dia 5: Els usuaris la tenen tan present que sempre li cau algun detall."
-      },
-      {
-        day: 6,
-        title: "Dia 6: Qui és aquest/a nen/a?",
-        image: "imatges/dia_6.jpeg",
-        solution: "Meri",
-        hint: "Pista del dia 6: Un dia a la setmana, busqueu-la fora del CAP."
-      },
-      {
-        day: 7,
-        title: "Dia 7: Qui és aquest/a petit/a?",
-        image: "imatges/dia_7.jpeg",
-        solution: "Paula Moreno",
-        hint: "Pista del dia 7: Ja era tan cuqui com ho és ara."
-      },
-      {
-        day: 8,
-        title: "Dia 8: Qui s'amaga aquí?",
-        image: "imatges/dia_8.jpeg",
-        solution: "Estefi",
-        hint: "Pista del dia 8: En aquella època encara no lluïa els seus rínxols."
-      },
-      {
-        day: 9,
-        title: "Dia 9: Qui és aquest nadó?",
-        image: "imatges/dia_9.jpeg",
-        solution: "Sara Casals",
-        hint: "Pista del dia 9: És el viu retrat dels seus fills."
-      },
-      {
-        day: 10,
-        title: "Dia 10: Qui son aquest/es petits/es?",
-        image: "imatges/dia_10.png",
-        solution_1: "Sandra Rabat",
-        solution_2: "Lourdes Bonet",
-        hint: "Pista del dia 10: Què faríem sense elles."
-      },
-      {
-        day: 11,
-        title: "Dia 11: Qui s'amaga aquí?",
-        image: "imatges/dia_11.jpeg",
-        solution: "Lurdes Bover",
-        hint: "Pista del dia 11: En algun moment, també ha fet el salt al món de la política."
-      },
-      {
-        day: 12,
-        title: "Dia 12: Qui s'amaga aquí?",
-        image: "imatges/dia_12.jpg",
-        solution: "Lucia",
-        hint: "Pista del dia 12: Ai el castellà, com ens costa..."
-      },
-      {
-        day: 13,
-        title: "Dia 13: Qui és aquest/a nen/a?",
-        image: "imatges/dia_13.jpeg",
-        solution: "Marta Játiva",
-        hint: "Pista del dia 13: Viu al costat del CAP."
-      },
-      {
         day: 14,
         title: "Dia 14: Qui és aquest/a petit/a?",
         image: "imatges/dia_14.jpg",
-        solution: "Clàudia",
-        hint: "Pista del dia 14: La indiscutible reina de les trucades telefòniques."
+        solution: "Martí",
       },
       {
         day: 15,
         title: "Dia 15: Qui s'amaga aquí?",
-        image: "imatges/dia_15.jpeg",
-        solution: "Paqui",
-        hint: "Pista del dia 15: Els animalets sempre li han agradat."
+        image: "imatges/dia_15.jpg",
+        solution: "Pol",
       },
       {
         day: 16,
         title: "Dia 16: Qui s'amaga aquí?",
-        image: "imatges/dia_16.jpeg",
-        solution: "Marina",
-        hint: "Pista del dia 16: Tens un dubte? Demana-li a la..."
+        image: "imatges/dia_16.jpg",
+        solution: "Núria",
       },
       {
         day: 17,
         title: "Dia 17: Qui és aquest/a nen/a?",
-        image: "imatges/dia_17.jpeg",
-        solution: "Anna Pla",
-        hint: "Pista del dia 17: Despatx amunt, despatx avall."
+        image: "imatges/dia_17.jpg",
+        solution: "Anna",
       },
       {
         day: 18,
         title: "Dia 18: Qui s'amaga aquí?",
-        image: "imatges/dia_18.jpeg",
-        solution: "Magda",
-        hint: "Pista del dia 18: Sempre amb un estil impecable."
+        image: "imatges/dia_18.jpg",
+        solution: "Nil",
       },
       {
         day: 19,
         title: "Dia 19: Qui és aquest nadó?",
-        image: "imatges/dia_19.jpeg",
-        solution: "Irma",
-        hint: "Pista del dia 19: Mai li treuràs les ganes de descobrir món."
+        image: "imatges/dia_19.jpg",
+        solution: "Ona",
       },
       {
         day: 20,
         title: "Dia 20: Qui son aquest/es petits/es?",
-        image: "imatges/dia_20.png",
-        solution_1: "Txell Escalé",
-        solution_2: "Anna Vancells",
-        hint: "Pista del dia 20: Companyes, però sense estar juntes."
+        image: "imatges/dia_20.jpg",
+        solution: "Meri",
       },
       {
         day: 21,
         title: "Dia 21: Qui és aquest/a petit/a?",
         image: "imatges/dia_21.jpg",
-        solution: "Martín",
-        hint: "Pista del dia 21: Possiblement qui parla més fluix."
+        solution: "Pruni",
       },
       {
         day: 22,
         title: "Dia 22: Qui és aquest/a petit/a?",
-        image: "imatges/dia_22.jpeg",
-        solution: "Núria",
-        hint: "Pista del dia 22: Està encara en fase precontemplativa..."
+        image: "imatges/dia_22.jpg",
+        solution: "Jaume",
       },
       {
         day: 23,
         title: "Dia 23: Qui és aquest/a nen/nena?",
-        image: "imatges/dia_23.jpeg",
-        solution: "Adriana",
-        hint: "Pista del dia 23: El descans continua sent el seu anhel."
+        image: "imatges/dia_23.jpg",
+        solution: "Sílvia",
       },
       {
         day: 24,
         title: "Dia 24: Qui és aquest/a petit/a?",
         image: "imatges/dia_24.jpg",
-        solution: "Marta Mauri",
-        hint: "Pista del dia 24: Espai i llum no li'n manquen."
+        solution: "Marta Esteller",
       },
       {
         day: 25,
         title: "Dia 25: Qui s'amaga aquí?",
-        image: "imatges/dia_25.jpeg",
-        solution: "Bruna",
-        hint: "Pista del dia 25: Els números l'apassionen."
+        image: "imatges/dia_25.jpg",
+        solution: "Lluís",
       },
       {
         day: 26,
         title: "Dia 26: Qui és aquest nadó?",
         image: "imatges/dia_26.jpg",
-        solution: "Anna Benítez",
-        hint: "Pista del dia 26: S'ha endinsat en una aventura sense saber massa on es posava."
+        solution: "Nil",
       },
       {
         day: 27,
         title: "Dia 27: Qui és aquest/a petit/a?",
-        image: "imatges/dia_27.jpeg",
-        solution: "Mercé",
-        hint: "Pista del dia 27: Té clar que la vida es viu millor en un poble."
+        image: "imatges/dia_27.jpg",
+        solution: "Paula",
       },
       {
         day: 28,
         title: "Dia 28: Qui s'amaga aquí?",
-        image: "imatges/dia_28.jpeg",
-        solution: "Cristina",
-        hint: "Pista del dia 28: La \"Terremoto\" de l'equip."
+        image: "imatges/dia_28.jpg",
+        solution: "David",
       },
       {
         day: 29,
         title: "Dia 29: Qui és aquest/a nen/nena?",
         image: "imatges/dia_29.jpg",
-        solution: "Anna Boixader",
-        hint: "Pista del dia 29: Té un riure d'aquells que s'encomanen."
+        solution: "Andreu",
       },
       {
         day: 30,
         title: "Dia 30: Quins nens/es s'amaguen aquí?",
         image: "imatges/dia_30.jpg",
-        solution_1: "Miro",
-        solution_2: "Diana",
-        hint: "Pista del dia 30: Facultatius."
+        solution: "Marta Vila",
       },
       {
         day: 31,
         title: "Dia 31: Qui s'amaga aquí?",
-        image: "imatges/dia_31.jpeg",
-        solution: "Viri",
-        hint: "Pista del dia 31: Ara li toca gaudir."
+        image: "imatges/dia_31.jpg",
+        solution: "Biel",
       }
     ];
 
     let isSnowing = true;
     let countdownInterval = null;
-    month_advent =11;
-
-
-
-    // Check if the user has already seen the rules
-    document.addEventListener("DOMContentLoaded", function() {
-      const hasSeenRules = localStorage.getItem("adventRulesSeen");
-
-      if (hasSeenRules) {
-        document.getElementById("rulesOverlay").style.display = "none";
-      }
-
-      checkAnnouncement();
-    });
-
-    // Close the rules and remember the visit
-    function closeRules() {
-      localStorage.setItem("adventRulesSeen", "true");
-      document.getElementById("rulesOverlay").style.display = "none";
-    }
-
+    month_advent =10;
 
     // Funció per normalitzar text (treure accents, majúscules i espais sobrants)
     function normalizeName(str) {
@@ -796,20 +545,14 @@
       const now = new Date();
       const year = now.getFullYear();
     
-      // Retorna l'objecte Data que correspon del dia passat per paràmetre, a les 00:00:00h
-      return new Date(year, month_advent, dayNum, 0, 0, 0);
+      // Retorna l'objecte Data que correspon del dia passat per paràmetre, a les 07:00:00h
+      return new Date(year, month_advent, dayNum, 7, 0, 0);
     }
 
     function isDayUnlocked(dayNum) {  
       const now = new Date();
-      // 3. Crearem la data objectiu: Desembre (mes 11) del dia corresponent a les 00:00:00 h
       // (Recorda que a JavaScript els mesos van de 0 a 11, per tant 11 = Desembre)
       const unlockDate = getUnlockDateForDay(dayNum);
-      // Si el dia és 10, 20 o 10, desbloqueja a les 10:30 del matí, en lloc de les 00:00
-      if (dayNum === 10 || dayNum === 20 || dayNum === 30) {
-        unlockDate.setHours(10, 30, 0, 0); // 10:30:00.000
-      }
-      // 4. Retorna true només si el moment actual a Espanya és igual o superior a les 00:00 d'aquell dia
       return now >= unlockDate;
     }
 
@@ -852,6 +595,7 @@
     }
 
     window.onload = function() {
+      switchTab('instructions');
       renderAdventGrid();
       startSnowfall();
       fetchGoogleSheetsData();
@@ -942,10 +686,6 @@
           // ==========================================
           // CAS 2: DIES PASSATS (Oberts, mostren la solució / el nom)
           // ==========================================
-          if (dayObj.solution_1 && dayObj.solution_2) {
-            // Si hi ha dues solucions possibles, les mostrem amb una barra
-            dayObj.solution = `${dayObj.solution_1} / ${dayObj.solution_2}`;
-          }
           html += `
             <div onclick="openDayModal(${dayObj.day})" class="door-card glass-card rounded-2xl p-4 flex flex-col items-center justify-between text-center cursor-pointer relative group overflow-hidden border-2 border-emerald-300 bg-gradient-to-br from-emerald-400 to-green-500 text-white shadow-md hover:scale-105 transition-all">
               <!-- Número del dia a dalt a l'esquerra -->
@@ -1026,11 +766,6 @@
               <img src="${dayObj.image}" onerror="this.src='${dayObj.fallbackImg}'" class="w-full max-h-[300px] object-contain mx-auto rounded-lg">
             </div>
 
-            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-left text-xs">
-              <p class="font-bold text-amber-900"><i class="fa-solid fa-lightbulb text-yellow-600 mr-1"></i> Pista:</p>
-              <p class="text-amber-800 mt-0.5">${dayObj.hint}</p>
-            </div>
-
             <a href="${GOOGLE_FORM_BASE_URL}&${ENTRY_DAY_ID}=${dayObj.day}" target="_blank" onclick="closeModal()" class="w-full py-3.5 bg-gradient-to-r from-festive-green to-festive-lightgreen hover:from-festive-lightgreen hover:to-festive-green text-white font-extrabold rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-paper-plane text-yellow-300"></i> Respondre al formulari (Dia ${dayObj.day})
             </a>
@@ -1044,11 +779,6 @@
             </span>
             
             <h3 class="text-xl font-bold text-gray-900">${dayObj.title}</h3>
-            
-            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-left text-xs">
-              <p class="font-bold text-amber-900"><i class="fa-solid fa-lightbulb text-yellow-600 mr-1"></i> Pista:</p>
-              <p class="text-amber-800 mt-0.5">${dayObj.hint}</p>
-            </div>
 
             <div class="rounded-2xl overflow-hidden border-4 border-festive-gold bg-gray-900 shadow-inner p-2">
               <img src="${dayObj.image}" onerror="this.src='${dayObj.fallbackImg}'" class="w-full max-h-[300px] object-contain mx-auto rounded-lg">
@@ -1063,7 +793,7 @@
             </div>
  
             <h3 class="text-2xl font-bold text-gray-900">Dia ${dayObj.day} de Desembre</h3>
-            <p class="text-xs text-gray-500 max-w-xs mx-auto">Aquesta finestreta s'obrirà automàticament el dia ${dayObj.day} de desembre a les 00:00h.</p>
+            <p class="text-xs text-gray-500 max-w-xs mx-auto">Aquesta finestreta s'obrirà automàticament el dia ${dayObj.day} de desembre a les 07:00h.</p>
             
             <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 my-2">
               <p class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-2">Falten per al desbloqueig:</p>
@@ -1115,12 +845,7 @@
     }
 
     function checkSolution(dayObj, guess) {
-        if (guess.guess_double_1 && guess.guess_double_2) {
-            return normalizeName(dayObj.solution_1) === normalizeName(guess.guess_double_1) &&
-                   normalizeName(dayObj.solution_2) === normalizeName(guess.guess_double_2);
-        } else {
-            return normalizeName(dayObj.solution) === normalizeName(guess.guess);
-        }
+        return normalizeName(dayObj.solution) === normalizeName(guess.guess);
     }
 
     function calculateScores() {
@@ -1129,54 +854,64 @@
       try {
         const firstCorrectTimestampPerDay = {};
 
+        // Filtra respostes vàlides del mateix dia/mes/any abans de buscar el primer encert del dia
+        const validGuesses = submittedGuesses
+          .filter(g => {
+            const dayObj = adventDays.find(d => d.day === g.day);
+            if (!dayObj || !g.user || !g.timestamp) return false;
+
+            const respDate = new Date(g.timestamp);
+            if (isNaN(respDate.getTime())) return false;
+
+            return (
+              respDate.getFullYear() === 2026 &&
+              respDate.getMonth() === month_advent &&
+              respDate.getDate() === g.day
+            );
+          })
+          .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+
         adventDays.forEach(dayObj => {
-          const correctGuessesForDay = submittedGuesses.filter(g => 
-            g.day === dayObj.day && 
-            checkSolution(dayObj, g) &&
-            g.timestamp
+          const correctGuessesForDay = validGuesses.filter(g =>
+            g.day === dayObj.day &&
+            checkSolution(dayObj, g)
           );
 
           if (correctGuessesForDay.length > 0) {
-            correctGuessesForDay.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
             firstCorrectTimestampPerDay[dayObj.day] = new Date(correctGuessesForDay[0].timestamp);
           }
         });
 
-        const playerDayAttempts = {}; 
-        const alreadyScoredUserDay = new Set(); 
+        const playerDayAttempts = {};
+        const alreadyCorrectUserDay = new Set();
 
-        submittedGuesses.forEach(g => {
+        validGuesses.forEach(g => {
           const dayObj = adventDays.find(d => d.day === g.day);
           if (!dayObj) return;
 
-          if (g.timestamp) {
-            const respDate = new Date(g.timestamp);
-            const respDay = respDate.getDate(); 
+          const normUserKey = normalizeName(g.user);
+          const userDayKey = `${normUserKey}_day_${g.day}`;
 
-            if (respDay !== g.day) {
-              return; 
-            }
-          } else {
-            return; 
+          // Si el participant ja ha encertat aquest dia en una resposta anterior, ignorem aquesta i les següents
+          if (alreadyCorrectUserDay.has(userDayKey)) {
+            return;
           }
 
-          const normUserKey = normalizeName(g.user);
           if (!scores[normUserKey]) {
-            scores[normUserKey] = { 
-              name: g.user, 
-              points: 0, 
-              correct: 0, 
+            scores[normUserKey] = {
+              name: g.user,
+              points: 0,
+              correct: 0,
               totalGuesses: 0,
-              daysData: {} // <-- Per agrupar 1 sola boleta per dia
+              daysData: {} // Per agrupar 1 sola boleta per dia
             };
           }
-          
-          const userDayKey = `${normUserKey}_day_${g.day}`;
+
           playerDayAttempts[userDayKey] = (playerDayAttempts[userDayKey] || 0) + 1;
           const attemptNumber = playerDayAttempts[userDayKey];
 
           scores[normUserKey].totalGuesses++;
-          
+
           const isCorrect = checkSolution(dayObj, g);
 
           // Inicialitzem o actualitzem el resum d'aquest dia per al jugador
@@ -1188,42 +923,43 @@
             };
           }
 
-          // Actualitzem els intents d'avui
           scores[normUserKey].daysData[g.day].attemptsCount = attemptNumber;
+
           if (isCorrect) {
+            alreadyCorrectUserDay.add(userDayKey);
             scores[normUserKey].daysData[g.day].isCorrect = true;
-          }
 
-          if (isCorrect) {
-            if (!alreadyScoredUserDay.has(userDayKey)) {
-              alreadyScoredUserDay.add(userDayKey);
+            let maxPointsForAttempt = 40;
+            if (attemptNumber === 1) maxPointsForAttempt = 100;
+            else if (attemptNumber === 2) maxPointsForAttempt = 80;
+            else if (attemptNumber === 3) maxPointsForAttempt = 60;
 
-              let maxPointsForAttempt = 60; 
-              if (attemptNumber === 1) maxPointsForAttempt = 100;
-              else if (attemptNumber === 2) maxPointsForAttempt = 90;
-              else if (attemptNumber === 3) maxPointsForAttempt = 75;
+            let timeFactor = 1.0;
+            const firstTimestamp = firstCorrectTimestampPerDay[g.day];
 
-              let timeFactor = 1.0; 
-              const firstTimestamp = firstCorrectTimestampPerDay[g.day];
-              
-              if (firstTimestamp && g.timestamp) {
-                const userTimestamp = new Date(g.timestamp);
-                const endOfDay = new Date(userTimestamp.getFullYear(), userTimestamp.getMonth(), userTimestamp.getDate(), 23, 59, 59);
-        
-                const totalWindowSeconds = Math.max(1, (endOfDay - firstTimestamp) / 1000);
-                const userRemainingSeconds = Math.max(0, (endOfDay - userTimestamp) / 1000);
-                timeFactor = Math.min(1.0, userRemainingSeconds / totalWindowSeconds);
-                
-              }
+            if (firstTimestamp) {
+              const userTimestamp = new Date(g.timestamp);
+              const endOfDay = new Date(
+                userTimestamp.getFullYear(),
+                userTimestamp.getMonth(),
+                userTimestamp.getDate(),
+                23,
+                59,
+                59
+              );
 
-              const pointsEarned = Math.round(maxPointsForAttempt * timeFactor);
-              scores[normUserKey].correct++;
-              scores[normUserKey].points += pointsEarned;
+              const totalWindowSeconds = Math.max(1, (endOfDay - firstTimestamp) / 1000);
+              const userRemainingSeconds = Math.max(0, (endOfDay - userTimestamp) / 1000);
+              timeFactor = Math.min(1.0, userRemainingSeconds / totalWindowSeconds);
             }
+
+            const pointsEarned = Math.round(maxPointsForAttempt * timeFactor);
+            scores[normUserKey].correct++;
+            scores[normUserKey].points += pointsEarned;
           }
         });
 
-        // Convertim el diccionari de dies en un array ordenat per dia (Dia 1, Dia 2...)
+        // Convertim el diccionari de dies en un array ordenat per dia
         Object.values(scores).forEach(player => {
           player.guessesHistory = Object.values(player.daysData).sort((a, b) => a.day - b.day);
         });
@@ -1465,11 +1201,9 @@
               </h3>
 
               <p class="text-gray-700 leading-relaxed mb-4">
-                Cada dia, a les <strong>00:00 h de la nit</strong>, s'obrirà
+                Cada dia, a les <strong>07:00 h del matí</strong>, s'obrirà
                 una nova casella del calendari d'Advent i descobriràs
-                el professional amagat del dia. Però alerta, els dies <strong>10, 20 i 30</strong>
-                les caselles s'obriràn a les <strong>10:30 h</strong> del matí, així 
-                que no et despistis!
+                el professional amagat del dia.
               </p>
 
               <p class="text-gray-700 leading-relaxed mb-4">
@@ -1517,21 +1251,21 @@
                 <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 text-center">
                   <div class="text-4xl mb-3">🥈</div>
                   <p class="font-bold text-gray-700">Segon intent correcte</p>
-                  <p class="text-3xl font-extrabold text-gray-500 mt-2">90</p>
+                  <p class="text-3xl font-extrabold text-gray-500 mt-2">80</p>
                   <p class="text-sm text-gray-500">punts</p>
                 </div>
 
                 <div class="bg-orange-50 border border-orange-200 rounded-2xl p-6 text-center">
                   <div class="text-4xl mb-3">🥉</div>
                   <p class="font-bold text-gray-700">Tercer intent correcte</p>
-                  <p class="text-3xl font-extrabold text-orange-600 mt-2">75</p>
+                  <p class="text-3xl font-extrabold text-orange-600 mt-2">60</p>
                   <p class="text-sm text-gray-500">punts</p>
                 </div>
 
                 <div class="bg-green-50 border border-green-200 rounded-2xl p-6 text-center">
                   <div class="text-4xl mb-3">🎯</div>
                   <p class="font-bold text-gray-700">Quart intent o posteriors</p>
-                  <p class="text-3xl font-extrabold text-festive-green mt-2">60</p>
+                  <p class="text-3xl font-extrabold text-festive-green mt-2">40</p>
                   <p class="text-sm text-gray-500">punts</p>
                 </div>
 
@@ -1934,27 +1668,6 @@
       `;
 
       container.innerHTML = html;
-    }
-
-    // Mostra l'anunci durant tot el dia 9 de desembre de l'any actual
-    function shouldShowAnnouncement() {
-      const now = new Date();
-      const year = now.getFullYear();
-      const startOfDay = new Date(year, month_advent, 9, 0, 0, 0, 0);     // 9 de desembre 00:00:00
-      const endOfDay   = new Date(year, month_advent, 9, 23, 59, 59, 999); // 9 de desembre 23:59:59
-
-      return now >= startOfDay && now <= endOfDay;
-    }
-
-    function checkAnnouncement() {
-      const overlay = document.getElementById("announcementOverlay");
-      if (!overlay) return;
-
-      if (shouldShowAnnouncement()) {
-        overlay.classList.remove("hidden");
-      } else {
-        overlay.classList.add("hidden");
-      }
     }
 
     function closeAnnouncement() {
