@@ -171,7 +171,7 @@
     
     <!-- FONS AMB LA FOTO I CAPES DE COLORS DE SOBRE (Gradient) -->
     <div class="absolute inset-0 z-0">
-        <img src="imatges/foto_general.jpeg" alt="Fons Nadalenc" class="w-full h-full object-cover opacity-75" />
+        <img src="imatges/foto_capçalera.jpeg" alt="Fons Nadalenc" class="w-full h-full object-cover opacity-75" />
         <div class="absolute inset-0 bg-gradient-to-r from-festive-darkred/70 via-festive-red/40 to-festive-darkred/70"></div>
     </div>
 
@@ -183,7 +183,7 @@
             <i class="fa-solid fa-snowflake mr-1"></i> Calendari d'Advent 🎄
           </span>
           <h1 class="text-3xl sm:text-5xl font-holiday font-bold tracking-wide text-white drop-shadow-md">
-            El professional del dia 👶
+            El personatge del dia 👶
           </h1>
           <p class="text-xs sm:text-sm text-red-100 max-w-xl mt-2">
             Descobreix la foto de cada dia i respon al formulari per sumar punts al rànquing. Sigues el més ràpid/a per a guanyar encara més punts.
@@ -212,7 +212,7 @@
       </button>
 
       <button id="tab-awards-btn" onclick="switchTab('awards')" class="tab-btn flex-1 sm:flex-none px-6 py-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-gray-600 hover:text-festive-green hover:bg-gray-100">
-        <i class="fa-solid fa-gift text-yellow-500"></i> 3. Premis Especials
+        <i class="fa-solid fa-gift text-yellow-500"></i> 3. Mencions Especials
       </button>
 
       <button id="tab-instructions-btn" onclick="switchTab('instructions')" class="tab-btn flex-1 sm:flex-none px-6 py-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-gray-600 hover:text-festive-green hover:bg-gray-100">
@@ -335,18 +335,6 @@
 
       <div class="glass-card rounded-3xl p-6 festive-shadow bg-gradient-to-b from-white/90 to-amber-50/40">
           <h2 class="text-center font-holiday text-3xl font-bold text-festive-darkred mb-6">
-          🏆 Premis Directes 🏆
-          </h2>
-          <p class="text-xs text-gray-500">El/la participant més ràpid/a a encertar els dies 10, 20 o 30 s'endurà un premi directe.</p>
-          <!-- Contenidor on s'injectaran les targetes automàticament des de JavaScript -->
-           <div id="direct-awards-container" class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2 pb-2">
-          <!-- Renderitzat per JS -->
-          </div>
-
-      </div>
-
-      <div class="glass-card rounded-3xl p-6 festive-shadow bg-gradient-to-b from-white/90 to-amber-50/40">
-          <h2 class="text-center font-holiday text-3xl font-bold text-festive-darkred mb-6">
           🏆 Mencions Especials 🏆
           </h2>
           <div id="special-awards-container" class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2 pb-2">
@@ -408,11 +396,11 @@
     // RECORDA CANVIAR AQUESTS DOS VALORS AMB ELS TEUS ENLLAÇOS REALS:
     // -------------------------------------------------------------
     // Posa aquí l'enllaç base del teu Google Form (obtingut del Pas 1, fins abans de &entry...)
-    const GOOGLE_FORM_BASE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdb-jxstBzMY5tmCTTo04pIfsWftche_9jC-Ah60nuPFU9V6g/viewform?usp=pp_url";
+    const GOOGLE_FORM_BASE_URL = "https://docs.google.com/forms/d/e/1FAIpQLScZ50M4_GcHE8oZP6zLYVijR-hKHXolfsq24ihjN5U4i0LA9w/viewform?usp=pp_url";
     
     // Canvia 'entry.123456789' pel teu codi real de Google Forms:
     const ENTRY_DAY_ID = "entry.236020932";
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzr-fxbCUydGRLquAmLFh5U_OktYFizbmu2OwbswP5grvwbQbPZkKMEJeHw4r51uGOG/exec"
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzJwvtGBxpzeRkEm9GBmsINd3hqqXbwTRbI2AGRtk0pd6IhOlx9Df2bcu68AWUz1Uc9/exec?id=18Cnhrm39qdJWLVQ7bQtiwMJbfTJ7Hva1p3Cx0jXslzI"
 
     // Configuració de les 24 Finestres de l'Advent
     const adventDays = [
@@ -528,7 +516,7 @@
 
     let isSnowing = true;
     let countdownInterval = null;
-    month_advent =10;
+    month_advent =11;
 
     // Funció per normalitzar text (treure accents, majúscules i espais sobrants)
     function normalizeName(str) {
@@ -574,21 +562,18 @@
           const row = rows[i];
           if (row.length >= 7) {
             const timestamp = row[0];
-            const user = getValue(row[1]);
-            const day = parseInt(row[2]);
-            const guess = getValue(row[3]);
-            const guess_double_1 = getValue(row[5]);
-            const guess_double_2 = getValue(row[6]);
+            const user = getValue(row[2]);
+            const day = parseInt(row[3]);
+            const guess = getValue(row[4]);
 
             if (user && !isNaN(day)) {
-              submittedGuesses.push({ timestamp, day, user, guess, guess_double_1, guess_double_2 });
+              submittedGuesses.push({ timestamp, day, user, guess });
             }
           }
         }
 
         renderLeaderboard();
         renderSpecialAwards();
-        renderDirectAwards();
       } catch (err) {
         console.error("Error carregant les dades de l'Apps Script:", err);
       }
@@ -599,7 +584,6 @@
       renderAdventGrid();
       startSnowfall();
       fetchGoogleSheetsData();
-      //actualització automàtica
       setInterval(() => {
         fetchGoogleSheetsData();
       }, 30000); 
@@ -629,7 +613,6 @@
       if (tabName === 'ranking' || tabName === 'awards') {
         fetchGoogleSheetsData();
         renderSpecialAwards(); 
-        renderDirectAwards();
         renderInstructions();
       }
     }
@@ -771,7 +754,7 @@
             </a>
           </div>
         `;
-      } else if (unlocked && esPassat) {
+      } else if (unlocked) {
         modalContent.innerHTML = `
           <div class="text-center space-y-4">
             <span class="inline-block px-4 py-1 bg-festive-red text-white text-xs font-extrabold rounded-full uppercase tracking-wider">
@@ -957,7 +940,7 @@
             scores[normUserKey].correct++;
             scores[normUserKey].points += pointsEarned;
           }
-        });
+        }); 
 
         // Convertim el diccionari de dies en un array ordenat per dia
         Object.values(scores).forEach(player => {
@@ -1186,10 +1169,10 @@
             <div class="text-center mb-10">
               <div class="text-5xl mb-4">🎄</div>
               <h2 class="text-2xl md:text-4xl font-extrabold text-festive-green mb-4">
-                Benvinguts al Calendari d'Advent de l'EAP Baix Berguedà 2026!
+                Benvinguts al Calendari d'Advent de la colla Power!
               </h2>
               <p class="text-lg md:text-xl font-semibold text-gray-600">
-                31 dies, 34 professionals i molts punts en joc!
+                18 dies, moltes cares conegudes i molts punts en joc!
               </p>
               <div class="w-24 h-1 bg-yellow-400 rounded-full mx-auto mt-5"></div>
             </div>
@@ -1203,12 +1186,12 @@
               <p class="text-gray-700 leading-relaxed mb-4">
                 Cada dia, a les <strong>07:00 h del matí</strong>, s'obrirà
                 una nova casella del calendari d'Advent i descobriràs
-                el professional amagat del dia.
+                el personatge amagat del dia.
               </p>
 
               <p class="text-gray-700 leading-relaxed mb-4">
                 La teva missió serà endevinar qui s'amaga darrere de cada
-                professional! Tindràs temps fins a les
+                personatge! Tindràs temps fins a les
                 <strong>23:59 h del mateix dia</strong> per encertar la resposta.
                 Però alerta, com més ràpid l'encertis, més punts guanyaràs, així que 
                 no et despistis!
@@ -1216,10 +1199,12 @@
 
               <p class="text-gray-700 leading-relaxed">
                 Per respondre, fes clic a la casella del dia corresponent
-                i omple el formulari amb el nom del professional.
-                No t'oblidis d'escriure <strong>el teu pseudònim</strong>,
-                ja que serà el que apareixerà al rànquing. I recorda, escriu-lo sempre 
-                de la mateixa manera per poder acumular punts!
+                i omple el formulari amb el nom del personatge amagat.
+                Comença escrivint el teu nom i cognoms i, sobretot,
+                <strong>el teu pseudònim</strong>. Aquest últim, serà el teu identificador 
+                al rànquing, així que recorda'l i escriu-lo cada dia 
+                de la mateixa manera per poder acumular punts! Si el pseudònim no coincideix,
+                la resposta no serà comptada com a vàlida.
               </p>
 
               <p class="text-gray-700 leading-relaxed mt-4">
@@ -1296,7 +1281,7 @@
                     </h4>
                   </div>
                   <p class="text-gray-600 leading-relaxed">
-                    Aquí podràs descobrir el professional amagat de cada dia
+                    Aquí podràs descobrir el personatge amagat de cada dia
                     i enviar les teves respostes.
                   </p>
                 </div>
@@ -1319,12 +1304,11 @@
                   <div class="flex items-center gap-3 mb-3">
                     <span class="text-3xl">🎁</span>
                     <h4 class="text-lg font-bold text-festive-green">
-                      Premis especials
+                      Mencions especials
                     </h4>
                   </div>
                   <p class="text-gray-600 leading-relaxed">
-                    Aquí podràs descobrir els premis especials i consultar
-                    qui són els guanyadors!
+                    Aquí podràs consultar algunes curiositats i mencions especials a certs participants!
                   </p>
                 </div>
 
@@ -1361,118 +1345,6 @@
 
           </div>
       `;
-    }
-
-
-    function renderDirectAwards() {
-      const container = document.getElementById('direct-awards-container');
-
-      if (!container) {
-          console.error("No s'ha trobat direct-awards-container");
-          return;
-      }
-
-      const day10Winners = getDayWinner(10);
-      const winner10Avatar = day10Winners ? getPlayerAvatar(day10Winners) : null;
-      const day20Winners = getDayWinner(20);
-      const winner20Avatar = day20Winners ? getPlayerAvatar(day20Winners) : null;
-      const day30Winners = getDayWinner(30);
-      const winner30Avatar = day30Winners ? getPlayerAvatar(day30Winners) : null;
-
-      container.innerHTML = `
-          <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-            <div class="flex items-center gap-2 text-amber-600 mb-3">
-              <span class="text-2xl">👑</span>
-              <h4 class="font-bold text-xs uppercase tracking-wider text-gray-400">
-                Guanyador dia 10
-              </h4>
-            </div>
-            <h3 class="font-bold text-lg text-gray-800 text-center mb-5"> 🏆 Premi directe 1 </h3>
-            ${day10Winners ? `
-                  <div class="flex flex-col items-center justify-end">
-                    <span class="text-3xl mb-1">👑</span>
-                    <div class="relative flex flex-col items-center justify-center
-                                w-36 h-36 rounded-t-2xl
-                                bg-gradient-to-b from-amber-100 to-amber-50
-                                border-2 border-amber-300 shadow-md">
-                      <img src="${winner10Avatar}" alt="${day10Winners}"
-                        class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg" />
-                    </div>
-
-                    <div class="mt-6 text-center">
-                      <p class="text-lg font-black text-gray-900"> ${day10Winners} </p>
-                      <p class="text-xs text-amber-600 font-bold mt-1">
-                        Guanyador/a del dia 10
-                      </p>
-                    </div>
-                  </div> ` : `
-                  <p class="text-gray-500 text-sm text-center py-8"> Encara no hi ha guanyador </p>
-                `
-              }
-          </div>
-
-          <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-            <div class="flex items-center gap-2 text-amber-600 mb-3">
-              <span class="text-2xl">👑</span>
-              <h4 class="font-bold text-xs uppercase tracking-wider text-gray-400">
-                Guanyador dia 20
-              </h4>
-            </div>
-            <h3 class="font-bold text-lg text-gray-800 text-center mb-5"> 🏆 Premi directe 2 </h3>
-            ${day20Winners ? `
-                  <div class="flex flex-col items-center justify-end">
-                    <span class="text-3xl mb-1">👑</span>
-                    <div class="relative flex flex-col items-center justify-center
-                                w-36 h-36 rounded-t-2xl
-                                bg-gradient-to-b from-amber-100 to-amber-50
-                                border-2 border-amber-300 shadow-md">
-                      <img src="${winner20Avatar}" alt="${day20Winners}"
-                        class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg" />
-                    </div>
-
-                    <div class="mt-6 text-center">
-                      <p class="text-lg font-black text-gray-900"> ${day20Winners} </p>
-                      <p class="text-xs text-amber-600 font-bold mt-1">
-                        Guanyador/a del dia 20
-                      </p>
-                    </div>
-                  </div> ` : `
-                  <p class="text-gray-500 text-sm text-center py-8"> Encara no hi ha guanyador </p>
-                `
-              }
-          </div>
-
-          <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-            <div class="flex items-center gap-2 text-amber-600 mb-3">
-              <span class="text-2xl">👑</span>
-              <h4 class="font-bold text-xs uppercase tracking-wider text-gray-400">
-                Guanyador dia 30
-              </h4>
-            </div>
-            <h3 class="font-bold text-lg text-gray-800 text-center mb-5"> 🏆 Premi directe 3 </h3>
-            ${day30Winners ? `
-                  <div class="flex flex-col items-center justify-end">
-                    <span class="text-3xl mb-1">👑</span>
-                    <div class="relative flex flex-col items-center justify-center
-                                w-36 h-36 rounded-t-2xl
-                                bg-gradient-to-b from-amber-100 to-amber-50
-                                border-2 border-amber-300 shadow-md">
-                      <img src="${winner30Avatar}" alt="${day30Winners}"
-                        class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg" />
-                    </div>
-
-                    <div class="mt-6 text-center">
-                      <p class="text-lg font-black text-gray-900"> ${day30Winners} </p>
-                      <p class="text-xs text-amber-600 font-bold mt-1">
-                        Guanyador/a del dia 30
-                      </p>
-                    </div>
-                  </div> ` : `
-                  <p class="text-gray-500 text-sm text-center py-8"> Encara no hi ha guanyador </p>
-                `
-              }
-          </div>
-        `;
     }
 
     function renderSpecialAwards() {
