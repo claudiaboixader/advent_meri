@@ -1044,7 +1044,16 @@
         `;
         
         // FILTRE CLAU: Agafem només els dies que ja han obert (menors o iguals a daysOpen)
-        const visibleDays = adventDays.filter(dayObj => Number(dayObj.day) <= daysOpen);
+        const visibleDays = adventDays.filter(dayObj => {
+          const dNum = Number(dayObj.day);
+          if (currentMonth === month_advent) {
+            return dNum <= currentDayNum;
+          }
+          if (currentMonth > month_advent) {
+            return true;
+          }
+          return false;
+        });
 
         visibleDays.forEach(dayObj => {
           const dayItem = player.guessesHistory.find(d => Number(d.day) === Number(dayObj.day));
