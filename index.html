@@ -1480,7 +1480,7 @@
           topCorrectPlayers.push(p.name);
         }
       });
-      
+
       // 2. Dies oberts fins a data d'avui
       const now = new Date();
       const currentMonth = now.getMonth(); // 11 = Desembre
@@ -1497,61 +1497,64 @@
 
       const activeDays = openedDays.length > 0 ? openedDays : [adventDays[0]].filter(Boolean);
 
-      // 3. Analitzar estadístiques utilitzant EXACTAMENT la teva comprovació (g.day === dayObj.day)
-      let dayStats = activeDays.map(dayObj => {
-        const correctUsers = new Set();
+      // 3. Analitzar estadístiques per casella: respostes correctes vs incorrectes
+      const dayStats = activeDays.map(dayObj => {
+        let correctResponses = 0;
+        let incorrectResponses = 0;
         let totalAttempts = 0;
 
         submittedGuesses.forEach(g => {
-          // Mateixa lògica que a calculateScores() que sabem que funciona al 100%
           if (g.day === dayObj.day) {
-            // 2. FILTRE ANTI-TRAMPES PER DATA (TIMESTAMP):
-            // Si la resposta té timestamp, ens assegurem que el dia en què es va enviar 
-            // correspongui realment a la data d'aquell dia d'Advent (o almenys que no sigui un dia futur/passat colat a la força).
-            // Si g.timestamp existeix, podem comprovar el dia del mes del timestamp:
             if (g.timestamp) {
               const respDate = new Date(g.timestamp);
-              const respDay = respDate.getDate(); 
+              const respDay = respDate.getDate();
 
               if (respDay !== g.day) {
-                return; 
+                return;
               }
             } else {
-              return; 
+              return;
             }
+
             totalAttempts++;
             if (checkSolution(dayObj, g)) {
-              correctUsers.add(normalizeName(g.user));
+              correctResponses++;
+            } else {
+              incorrectResponses++;
             }
           }
         });
 
+        const balance = correctResponses - incorrectResponses;
+
         return {
           day: dayObj.day,
-          image: dayObj.image || dayObj.photo || dayObj.img || '', 
-          correctCount: correctUsers.size,
+          image: dayObj.image || dayObj.photo || dayObj.img || '',
+          correctResponses,
+          incorrectResponses,
+          balance,
           attempts: totalAttempts
         };
       });
 
-      // FILTRE CLAU: Quedar-nos NOMÈS amb els dies que tenen respostes reals (evitem dies amb 0 intents)
+      // Només caselles amb respostes reals
       const playedDays = dayStats.filter(d => d.attempts > 0);
 
-      // 4. Casella Més Fàcil (dels jugats, el que té més encerts)
-      const sortedByEasiest = [...playedDays].sort((a, b) => b.correctCount - a.correctCount);
+      // 4. Casella Més Fàcil: balanç (correctes - incorrectes) més alt
+      const sortedByEasiest = [...playedDays].sort((a, b) =>
+        b.balance - a.balance || b.correctResponses - a.correctResponses
+      );
       const easiestDay = sortedByEasiest.length > 0 ? sortedByEasiest[0] : null;
 
-      // 5. Casella Més Difícil (dels jugats, el que té menys encerts)
-      const sortedByHardest = [...playedDays].sort((a, b) => a.correctCount - b.correctCount);
+      // 5. Casella Més Difícil: balanç (correctes - incorrectes) més baix (pot ser negatiu)
+      const sortedByHardest = [...playedDays].sort((a, b) =>
+        a.balance - b.balance || a.correctResponses - b.correctResponses
+      );
       const hardestDay = sortedByHardest.length > 0 ? sortedByHardest[0] : null;
-
-      // Si només tenim 1 dia jugat (per exemple, només el dia 10), 
-      // no podem comparar amb cap altre dia, per tant la més difícil queda a '-' fins que hi hagi un segon dia amb activitat.
-      const finalHardestDay = (playedDays.length > 1 && hardestDay && easiestDay && hardestDay.day !== easiestDay.day) ? hardestDay : null;
 
       // Generem la llista de jugadors, cadascun amb el seu avatar al costat
       let playersListHtml = `<div class="flex flex-col gap-2 max-h-32 overflow-y-auto pr-1">`;
-    
+
       topCorrectPlayers.forEach(name => {
         const avatarUrl = getPlayerAvatar(name);
         playersListHtml += `
@@ -1563,6 +1566,8 @@
       });
 
       playersListHtml += `</div>`;
+
+      const formatSigned = val => (val > 0 ? `+${val}` : `${val}`);
 
       // 6. Generem el HTML de les targetes
       let html = `
@@ -1594,60 +1599,54 @@
             }
         </div>
 
-        <!-- Targeta 2: Casella Més Fàcil (amb foto més gran) -->
+        <!-- Targeta 2: Casella Més Fàcil -->
         <div class="bg-white/80 rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col justify-between hover:shadow-md transition">
-        <div>
-            <!-- Títol de la targeta -->
+          <div>
             <div class="flex items-center gap-2 text-rose-600 mb-4">
-            <span class="text-2xl">🌟</span>
-            <h4 class="font-bold text-xs uppercase tracking-wider text-gray-400">Casella Més Fàcil</h4>
+              <span class="text-2xl">🌟</span>
+              <h4 class="font-bold text-xs uppercase tracking-wider text-gray-400">Casella Més Fàcil</h4>
             </div>
-            
+
             <div class="flex items-center justify-center gap-4">
-            <div>
-                <p class="text-2xl font-black text-gray-900">Dia ${easiestDay ? easiestDay.day : '-'}</p>
-                <span class="text-xs text-gray-500 font-medium">${easiestDay ? 'La més fàcil' : 'Calen més dies jugats'}</span>
-            </div>
+              <div>
+                <p class="text-2xl font-black text-gray-900">${easiestDay ? `Dia ${easiestDay.day}` : '-'}</p>
+                <span class="text-xs text-gray-500 font-medium">${easiestDay ? '' : 'Calen més dies jugats'}</span>
+              </div>
 
-            <!-- Imatge MÉS GRAN  -->
-            ${easiestDay && easiestDay.image ? `
+              ${easiestDay && easiestDay.image ? `
                 <img src="${easiestDay.image}" alt="Dia ${easiestDay.day}" class="w-44 h-44 object-cover rounded-2xl shadow-md border-2 border-rose-100 flex-shrink-0" />
-            ` : ''}
+              ` : ''}
             </div>
-        </div>
+          </div>
 
-        <!-- Peu de targeta -->
-        <div class="mt-6 pt-3 border-t border-gray-100 flex items-center justify-center text-xs text-gray-500 text-center">
-            <span class="font-medium">Encertada per</span>
-            <span class="font-extrabold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-md">${easiestDay ? easiestDay.correctCount : 0} persones</span>
-        </div>
+          <div class="mt-6 pt-3 border-t border-gray-100 flex items-center justify-center gap-2 text-xs text-gray-500 text-center">
+            <span class="font-extrabold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-md">${easiestDay ? `Encerts: ${easiestDay.correctResponses}, Errors: ${easiestDay.incorrectResponses}` : '-'}</span>
+          </div>
         </div>
 
         <!-- Targeta 3: Casella Més Difícil -->
         <div class="bg-white/80 rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col justify-between hover:shadow-md transition">
-        <div>
+          <div>
             <div class="flex items-center gap-2 text-violet-600 mb-4">
-            <span class="text-2xl">🔥</span>
-            <h4 class="font-bold text-xs uppercase tracking-wider text-gray-400">Casella Més Difícil</h4>
+              <span class="text-2xl">🔥</span>
+              <h4 class="font-bold text-xs uppercase tracking-wider text-gray-400">Casella Més Difícil</h4>
             </div>
 
             <div class="flex items-center justify-center gap-4">
-            <div>
+              <div>
                 <p class="text-2xl font-black text-gray-900">${hardestDay ? `Dia ${hardestDay.day}` : '-'}</p>
-                <span class="text-xs text-gray-500 font-medium">${hardestDay ? 'La més difícil' : 'Calen més dies jugats'}</span>
-            </div>
+                <span class="text-xs text-gray-500 font-medium">${hardestDay ? '' : 'Calen més dies jugats'}</span>
+              </div>
 
-            <!-- Imatge a la dreta -->
-            ${hardestDay && hardestDay.image ? `
+              ${hardestDay && hardestDay.image ? `
                 <img src="${hardestDay.image}" alt="Dia ${hardestDay.day}" class="w-44 h-44 object-cover rounded-2xl shadow-md border-2 border-violet-100 flex-shrink-0" />
-            ` : ''}
-        </div>
-        </div>
-        <!-- Peu de targeta -->
-        <div class="mt-6 pt-3 border-t border-gray-100 flex items-center justify-center text-xs text-gray-500 text-center">
-            <span class="font-medium">Encertada per</span>
-            <span class="font-extrabold text-violet-600 bg-violet-50 px-2.5 py-1 rounded-md">${hardestDay ? hardestDay.correctCount : 0} persones</span>
-        </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="mt-6 pt-3 border-t border-gray-100 flex items-center justify-center gap-2 text-xs text-gray-500 text-center">
+            <span class="font-extrabold text-violet-600 bg-violet-50 px-2.5 py-1 rounded-md">${hardestDay ? `Encerts: ${hardestDay.correctResponses}, Errors: ${hardestDay.incorrectResponses}` : '-'}</span>
+          </div>
         </div>
       `;
 
