@@ -163,6 +163,32 @@
   </style>
 </head>
 <body class="bg-festive-snow font-sans text-gray-800 min-h-screen flex flex-col relative pb-12 overflow-x-hidden">
+  <!-- Missatge anunciant canvis -->
+   <div id="announcementOverlay" class="rules-overlay hidden">
+    <div class="rules-message">
+      <h2>📢 Avís important sobre el calendari!</h2>
+
+      <p class="rules-intro">
+        Canvi d'horari per al dia 26!
+      </p>
+
+      <p>
+        El dia 26 de desembre hi haurà un <strong>premi directe</strong> per a la primera persona que encerti el personatge amagat.
+        Però alerta: aquell dia la casella <strong>no s'obrirà a les 07:00 h</strong>, sinó a les
+        <strong>12:00 h del migdia</strong>. Estigueu ben atents, que el més ràpid s'emporta el premi!
+      </p>
+
+      <p>
+        La resta de dies es mantenen a les <strong>00:00 h</strong> com sempre. Deixem 
+        aquest avís fix a l'apartat d'Instruccions per si ho necessites recordar més 
+        endavant. Molta sort i a jugar! 🎄
+      </p>
+
+      <button onclick="closeAnnouncement()">
+        Entesos! 🎄
+      </button>
+    </div>
+  </div>
   <!-- Canvas per a l'efecte de neu -->
   <canvas id="snow-canvas"></canvas>
 
@@ -532,7 +558,12 @@
       const year = now.getFullYear();
     
       // Retorna l'objecte Data que correspon del dia passat per paràmetre, a les 07:00:00h
-      return new Date(year, month_advent, dayNum, 7, 0, 0);
+      if (dayNum === 26) {
+        return new Date(year, month_advent, dayNum, 12, 0, 0);
+      } else {
+        return new Date(year, month_advent, dayNum, 7, 0, 0);
+      }
+
     }
 
     function isDayUnlocked(dayNum) {  
@@ -586,6 +617,7 @@
         fetchGoogleSheetsData();
       }, 30000); 
       renderInstructions();
+      checkAnnouncement();
     };
 
     function switchTab(tabName) {
@@ -629,10 +661,6 @@
       adventDays.forEach(dayObj => {
         const isUnlocked = isDayUnlocked(dayObj.day);
         
-        // Identifiquem els 3 estats:
-        // - Cas 1: És exactament el dia de prova/avui actiu
-
-        // Definim els 3 estats
         const esAvui = (currentMonth === month_advent && currentDay === dayObj.day);
         
         // - Cas 2: Està obert però no és el dia d'avui (dies passats)
@@ -725,6 +753,12 @@
       const currentMonth = now.getMonth();
       const currentDay = now.getDate();
 
+      // Definim hora obertura
+      if (dayNum === 26) {
+        hora_day = "12:00"
+      } else {
+        hora_day = "07:00"
+      }
       // Definim els 3 estats
       const esAvui = (currentMonth === month_advent && currentDay === dayNum);
       const esPassat = (currentMonth === month_advent && currentDay > dayNum) || (currentMonth > month_advent); // O si ja ha passat desembre
@@ -774,7 +808,7 @@
             </div>
  
             <h3 class="text-2xl font-bold text-gray-900">Dia ${dayObj.day} de Desembre</h3>
-            <p class="text-xs text-gray-500 max-w-xs mx-auto">Aquesta finestreta s'obrirà automàticament el dia ${dayObj.day} de desembre a les 07:00h.</p>
+            <p class="text-xs text-gray-500 max-w-xs mx-auto">Aquesta finestreta s'obrirà automàticament el dia ${dayObj.day} de desembre a les ${hora_day}h.</p>
             
             <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 my-2">
               <p class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-2">Falten per al desbloqueig:</p>
@@ -1220,6 +1254,17 @@
               </p>
             </div>
 
+            <!-- NOTA ESPECIAL DIA 26 -->
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 sm:p-5">
+              <p class="text-gray-700 leading-relaxed">
+                🎁 <strong>Avís especial per al dia 26 de desembre!</strong> Aquell dia hi haurà un
+                <strong>premi directe especial</strong> per a la primera persona que encerti el
+                personatge amagat. Però alerta: la casella <strong>no s'obrirà a les 07:00 h</strong>,
+                sinó a les <strong>12:00 h del migdia</strong>. Estigueu ben atents i preparats,
+                no deixeu escapar l'oportunitat!
+              </p>
+            </div>
+
             <!-- SISTEMA DE PUNTUACIÓ -->
             <div class="mb-10">
               <h3 class="text-xl md:text-2xl font-bold text-gray-800 text-center mb-3">
@@ -1548,6 +1593,34 @@
       `;
 
       container.innerHTML = html;
+    }
+
+    function closeAnnouncement() {
+      const overlay = document.getElementById("announcementOverlay");
+      if (overlay) {
+        overlay.classList.add("hidden");
+      }
+    }
+
+    // Mostra l'anunci durant tot el dia 9 de desembre de l'any actual
+    function shouldShowAnnouncement() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const startOfDay = new Date(year, month_advent, 25, 0, 0, 0, 0);     // 9 de desembre 00:00:00
+      const endOfDay   = new Date(year, month_advent, 25, 23, 59, 59, 999); // 9 de desembre 23:59:59
+
+      return now >= startOfDay && now <= endOfDay;
+    }
+
+    function checkAnnouncement() {
+      const overlay = document.getElementById("announcementOverlay");
+      if (!overlay) return;
+
+      if (shouldShowAnnouncement()) {
+        overlay.classList.remove("hidden");
+      } else {
+        overlay.classList.add("hidden");
+      }
     }
 
     function closeAnnouncement() {
